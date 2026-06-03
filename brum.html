@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Taklaga Bongga MAX Neon Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* BODY & BACKGROUND */
+body {
+  margin: 0;
+  padding: 50px 20px;
+  font-family: 'Roboto', sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+h1 {
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  color: #0ff;
+  text-shadow: 0 0 15px #0ff, 0 0 30px #0ff88;
+  margin-bottom: 50px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* NEON RAINBOW CARD */
+.profile-card {
+  display: flex;
+  gap: 25px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.7);
+  border-left: 5px solid #0ff;
+  box-shadow: 0 0 15px #0ff, 0 0 40px #0ff33;
+  margin-bottom: 25px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+/* Tilt + Glow on hover */
+.profile-card:hover {
+  transform: perspective(800px) rotateY(5deg) rotateX(3deg) scale(1.05);
+  box-shadow: 0 0 35px #0ff, 0 0 70px #f0f;
+}
+
+/* Profile Image */
+.profile-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid #0ff;
+  object-fit: cover;
+  transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+}
+.profile-card img:hover {
+  transform: rotate(-10deg) scale(1.2);
+  box-shadow: 0 0 25px #0ff, 0 0 60px #ff0;
+  border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ff0) 1;
+}
+
+/* INFO */
+.profile-info {
+  flex: 1;
+}
+.profile-info h5 {
+  margin: 0 0 8px 0;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  background: linear-gradient(90deg, #ff00ff, #00ffff, #ff0, #0ff);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: rainbowText 5s linear infinite;
+}
+@keyframes rainbowText {
+  0% {background-position:0%;}
+  100% {background-position:300%;}
+}
+
+.profile-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #aaa;
+  line-height: 1.5;
+  max-width: 600px;
+  min-height: 50px;
+  transition: all 0.4s;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.profile-location {
+  margin-top: 5px;
+  font-weight: 600;
+  color: #0ff;
+  text-shadow: 0 0 5px #0ff;
+  font-size: 0.9rem;
+}
+
+/* Typing animation */
+.typing {
+  border-right: 2px solid #0ff;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+
+/* Pulse Border */
+.profile-card::after {
+  content: '';
+  position: absolute;
+  top: -5px; left: -5px; right: -5px; bottom: -5px;
+  border-radius: 20px;
+  border: 2px solid #0ff;
+  opacity: 0.2;
+  box-shadow: 0 0 20px #0ff, 0 0 40px #0ff33;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(1.05); opacity: 0.35; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .profile-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .profile-card img {
+    margin-bottom: 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<h1>TAKLAGA BONGGA MAX</h1>
+<div class="container">
+
+  <div class="profile-card" data-bio="She's A Business Woman. A creative and kind-hearted individual, passionate about art and helping the community. Loves learning, traveling, and inspiring those around them.">
+    <img src="123.jpg" alt="Mary Smith">
+    <div class="profile-info">
+      <h5>Mary Smith</h5>
+      <p class="typing"></p>
+      <div class="profile-location">California</div>
+    </div>
+  </div>
+
+  <div class="profile-card" data-bio="He's a Professor in Dubai. A driven and compassionate individual, passionate about innovation and community growth. Enjoys learning new skills, exploring the world, and motivating others.">
+    <img src="1234.jpg" alt="Gary Brown">
+    <div class="profile-info">
+      <h5>Gary Brown</h5>
+      <p class="typing"></p>
+      <div class="profile-location">Dubai</div>
+    </div>
+  </div>
+
+  <div class="profile-card" data-bio="An ambitious and thoughtful individual, passionate about creativity and making a positive impact. Loves challenges, learning, and inspiring others.">
+    <img src="12.jpg" alt="John Barnes">
+    <div class="profile-info">
+      <h5>John Barnes</h5>
+      <p class="typing"></p>
+      <div class="profile-location">Philippines</div>
+    </div>
+  </div>
+
+  <div class="profile-card" data-bio="Award-winning actress. A renowned actress and humanitarian, dedicated to acting, directing, and global humanitarian work. Known for inspiring others through her creativity and compassion.">
+    <img src="13.jpg" alt="Angelina Jolie">
+    <div class="profile-info">
+      <h5>Angelina Jolie</h5>
+      <p class="typing"></p>
+      <div class="profile-location">LA</div>
+    </div>
+  </div>
+
+  <div class="profile-card" data-bio="Willem Dafoe (born July 22, 1955) is an American actor known for his intense screen presence, sharp facial features, and ability to play both villains and deeply complex characters.">
+    <img src="56.jpg" alt="Willem Dafoe">
+    <div class="profile-info">
+      <h5>Willem Dafoe</h5>
+      <p class="typing"></p>
+      <div class="profile-location">California</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Typing animation for all cards
+const cards = document.querySelectorAll('.profile-card');
+cards.forEach(card => {
+  const p = card.querySelector('.typing');
+  const text = card.dataset.bio;
+  let i = 0;
+  card.addEventListener('mouseenter', () => {
+    p.textContent = '';
+    i = 0;
+    const interval = setInterval(() => {
+      p.textContent += text[i];
+      i++;
+      if(i >= text.length) clearInterval(interval);
+    }, 20);
+  });
+});
+</script>
+
+</body>
+</html>
